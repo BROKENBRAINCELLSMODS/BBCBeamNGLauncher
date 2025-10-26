@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBCBeamNG.drive Launcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>BBCBeamNG.drive Launcher</h2>
+
+        <!-- BeamNG.drive Install Location -->
+        <div class="form-group">
+            <label for="install_path">BeamNG.drive Install Location:</label>
+            <input type="text" id="install_path" value="{{ install_path }}" readonly>
+            <button type="button" class="button" onclick="browseInstallLocation()">
+                <span>Browse</span>
+            </button>
+        </div>
+
+        <!-- BeamNG.drive Mod Folder Location -->
+        <div class="form-group">
+            <label for="mod_path">BeamNG.drive Mod Folder Location:</label>
+            <input type="text" id="mod_path" value="{{ mod_path }}" readonly>
+            <button type="button" class="button" onclick="browseModLocation()">
+                <span>Browse</span>
+            </button>
+        </div>
+
+        <!-- Encryption Key -->
+        <form id="settings-form">
+            <div class="form-group">
+                <label for="encryption_key">Encryption Key:</label>
+                <input type="password" id="encryption_key">
+            </div>
+
+            <button type="button" class="button" onclick="saveSettings()">
+                <span>Save Settings</span>
+            </button>
+        </form>
+        <p id="settings-message" class="message"></p>
+
+        <hr>
+
+        <!-- Start Game Button -->
+        <button type="button" class="button" onclick="startGame()">
+            <span>Start BeamNG.drive</span>
+        </button>
+        <p id="start-game-message" class="message"></p>
+
+        <hr>
+
+        <!-- Mod Downloader -->
+        <h3>Mod Downloader</h3>
+        <div class="form-group">
+            <label for="mod_url">Mod URL:</label>
+            <input type="text" id="mod_url">
+        </div>
+        <button type="button" class="button" onclick="downloadMod()">
+            <span>Download Mod</span>
+        </button>
+        <p id="download-mod-message" class="message"></p>
+    </div>
+    <script src="{{ url_for('static', filename='launcher.js') }}"></script>
+</body>
+</html>
